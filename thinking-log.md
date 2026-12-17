@@ -40,6 +40,22 @@
 - What-ifs will use two tools: simple scenario math, and simulators where people get in each other's way. I'll decide the simulator level (one door / transfer corridor / whole line) when I reach Part 2.
 - References: awesome-crowdynamics list → Python candidates: JuPedSim, PySocialForce, PedPy (Colab install not tested yet). The C# crowd-simulation repos are mostly Unity game-engine projects, so inspiration only.
 
+### Step plan
+- Step 0: Setup: download the data, load it into Colab, clean it.
+- SQ1: Heatmap of crowding + Top 10 hotspots (the starting point for SQ2–4).
+- SQ2 (Demand): Peak ratio = rush-hour riders ÷ an average hour's riders.
+- SQ3 (Capacity): Trains per hour vs. crowding.
+- SQ4 (Flow): Stations with heavy on AND off at once; transfer stations.
+- Bridge: Diagnosis table, naming the main cause for each hotspot.
+- SQ5 (What-ifs): Impact (scenario math or simulator) + rough cost in ₩ → impact-vs-cost chart.
+- Final: Findings in the README + Tableau dashboard.
+
+### Data decisions
+- Scope: lines 1–8 (Seoul Metro), because the crowding data only covers these lines.
+- Datasets: crowding (30-min blocks); hourly on/off counts by station; train operations (gap between trains at rush hour, trains per day per line); full timetable (backup); transfer counts (73 stations); transfer distance/time; transfer routes (car/door positions, useful for a simulator later).
+- I'll pick one common time period so the numbers line up.
+- I haven't confirmed the exact columns yet; I'll check them in Step 0.
+
 ### Open questions
-- Is train-frequency data public? (needed for sub-question 3)
+- Which common time period?
 - Which simulator level for Part 2?
