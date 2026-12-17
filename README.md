@@ -23,10 +23,11 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 
 5. What-ifs: How much would each fix help, and roughly what would it cost? (scenario math + simulation inspired by the Steffen method)
 
-## Data (planned)
-- Seoul Metro 30-minute crowding data, lines 1–8 (data.seoul.go.kr)
-- Seoul hourly boarding/alighting counts by station (data.seoul.go.kr)
-- Train frequency data (to be confirmed)
+## Data (lines 1–8, Seoul Metro)
+- Crowding in 30-minute blocks (data.seoul.go.kr)
+- Hourly boarding/alighting counts by station (data.seoul.go.kr)
+- Train operations: gap between trains and train counts per line (data.seoul.go.kr)
+- Transfer counts, distances/times, and routes (data.seoul.go.kr / data.go.kr)
 
 ## Files
 - `thinking-log.md`: my questions, how I worked through them, and my decisions
