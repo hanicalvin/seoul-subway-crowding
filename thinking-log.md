@@ -33,6 +33,13 @@
   3. Flow: slow movement through bottlenecks (boarding order, timed transfers, two trains unloading into one corridor)
 - Idea to consider: compare what-ifs on impact vs. cost.
 
+### Planning decisions
+- Kept the 3 buckets (demand, capacity, flow). I'll adjust them as new ideas come up.
+- Main question: "What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?" I may drop the cost part later if it gets too heavy.
+- Split it into 5 sub-questions: Part 1 finds the problem (where/when, demand, capacity, flow), Part 2 tests what-if fixes.
+- What-ifs will use two tools: simple scenario math, and simulators where people get in each other's way. I'll decide the simulator level (one door / transfer corridor / whole line) when I reach Part 2.
+- References: awesome-crowdynamics list → Python candidates: JuPedSim, PySocialForce, PedPy (Colab install not tested yet). The C# crowd-simulation repos are mostly Unity game-engine projects, so inspiration only.
+
 ### Open questions
-- Do the 3 buckets hold up?
-- Wording of the main question.
+- Is train-frequency data public? (needed for sub-question 3)
+- Which simulator level for Part 2?
