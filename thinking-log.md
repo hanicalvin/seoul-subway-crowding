@@ -157,6 +157,9 @@
 - Limits: capacity comes out backwards (more space → more crowding), because gate counts miss transfer riders, who are biggest on lines 2 and 4 (also the high-capacity lines). Line 7 and 8 hotspots are badly under-predicted (e.g. 강동구청: predicted ~43% vs. 133%), likely transfers from lines 2 and 5 at 잠실 and 천호. Don't trust the model's capacity/flow labels; SQ3 stays the capacity evidence.
 - Decision: stop at v4 (option A) and report it with these limits. Adding transfer riders would need more assumptions for smaller gains.
 
+### README restructure
+- My call: the README had become too long ("we shoved everything into it"). Split it without cutting content: a short front page (key finding, one-line findings table, links) plus 4 pages in `docs/`: findings, data and method, related research, references. Chose 4 pages over 1 for easier navigation.
+
 ### Open questions
 - SQ2b (my idea): who lives where matters. One-room areas (students, young workers) vs. apartment areas like 반포 (wealthier) may commute to different places (반포 → 여의도 rather than 역삼) and may drive instead of taking the subway. Needs start-to-destination trip data + housing-type data. Checked: Seoul publishes both (수도권 생활이동: trips by neighbourhood, hour and purpose; housing-type and one-person household stats). Catch: the trip data is phone-based, so it covers all transport, not just the subway.
 
