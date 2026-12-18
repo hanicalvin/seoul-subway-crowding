@@ -163,6 +163,65 @@
 ### Open questions
 - SQ2b (my idea): who lives where matters. One-room areas (students, young workers) vs. apartment areas like 반포 (wealthier) may commute to different places (반포 → 여의도 rather than 역삼) and may drive instead of taking the subway. Needs start-to-destination trip data + housing-type data. Checked: Seoul publishes both (수도권 생활이동: trips by neighbourhood, hour and purpose; housing-type and one-person household stats). Catch: the trip data is phone-based, so it covers all transport, not just the subway.
 
+## 2026-12-18 — Session 3: Part 2 (solutions)
+
+### Why 충무로 matters to me
+- 충무로 is the reason I started this project. My commute goes through its line 3 ↔ line 4 transfer, and it frustrated me every single time. Track D keeps it as a personal spotlight: small, but it's where this whole project came from.
+
+### Organizing the fixes: tracks A–D
+- Part 1 found the problem; Part 2 is about fixes, the most research-heavy part. 11 candidate fixes were too many to follow, so I grouped them into 4 tracks:
+  - **A. Demand timing:** a bigger or later off-peak discount; staggered work hours.
+  - **B. More space without buying trains:** extra runs with spare trains (증회); no-seat cars; space per person.
+  - **C. Inside the station:** per-car crowding information (RTCI, my favourite); platform guidance and spreading people along the platform; stair placement and exit-door habits (my idea: people heading for the door nearest their exit create small conflicts that cause traffic); 4-line queueing (decide after the others).
+  - **D. 충무로 spotlight:** kept small and personal.
+- **How I decided what to keep (4 questions):**
+  1. Does it target a cause Part 1 found?
+  2. Can our data measure or estimate it?
+  3. Does it add insight, or is it an obvious budget decision?
+  4. Is it practical and fair (safety, priority seats, roads, operators)?
+
+| Fix | Decision | Why |
+|---|---|---|
+| Off-peak discount, staggered hours | Keep (A) | Targets demand (Part 1's main cause); measurable with trip-purpose data |
+| Extra runs with spare trains | Keep (B) | Happened inside our data period → before/after test |
+| No-seat cars | Keep (B), with a condition | Only if priority seats (노약자·임산부석) are kept or increased |
+| Space per person (trains, platforms, stairs) | Keep (B) | My idea; station area data exists |
+| RTCI, platform guidance, stair/exit layout | Keep (C) | Targets where people bunch; links to SQ4 |
+| 4-line queueing | Decide later (C) | After RTCI and guidance |
+| More line 8 trains | Parked | Too obvious ("buy more trains"); kept only as a cost benchmark |
+| Feeder buses | Dropped | Road congestion and operating issues; not our data |
+| Lane separation, offset arrivals | Only inside D | Crowd-control ideas, tested only at 충무로 |
+
+### Track A: how many morning riders could shift? (`06_part2_A_demand_timing.ipynb`)
+- My question: to judge an off-peak discount, I first need to know how many people at the peak *aren't* commuting.
+- Data: 수도권 생활이동 (trips by purpose, hour and neighbourhood; Seoul + KT, phone-based), Nov 2025 weekdays. Line 2 neighbourhoods = any 행정동 within ~500 m of a line 2 station.
+- Result: at 8–9 AM, **~19%** of trips into line 2 neighbourhoods aren't for work or school (rest of Seoul: 27%). 7–8 AM is looser (27%). Line 2's peak is more locked-in than average.
+- Working range of riders who could shift: ~5–19% ("other" is vague). Singapore's free pre-peak travel moved ~7%, inside that range: plausible but not a big lever alone.
+- Limits: all modes, not subway only; purpose codes inferred from daily patterns; the evening can't be measured this way.
+
+### Track B: did extra runs work? (`07_part2_B_extra_runs.ipynb`)
+- Method: difference-in-differences. Did a line's worst spots drop *more than* lines with no change (1, 3, 5, 6)?
+- Line 4 (extra runs Oct 2023 + Jan 2024): **~25 points** more drop than the comparison lines. Every busy line 4 spot fell, mostly the northern section heading south (~−30 each), matching Seoul Metro's own 186 → 166 → 145%.
+- The no-seat car can't explain it: it was 1 car of 1 train, at first one run per morning. Station averages can't see it; that needs per-car data.
+- Line 7: no change in our window (its extra runs were Oct 2023, before our data). Line 2: no confirmed change, used as a check → ~0, as it should be.
+- Also seen: line 4 partly rebounds; line 8 keeps rising after the 별내선 extension (10 Aug 2024); line 3 drops ~10 points in mid-2025 (unknown).
+- Correction: I first noted line 2 extra runs in March 2025 and line 7 in May 2024. Checked: line 2's were April 2023 and line 7's October 2023; May 2024 was line 7's no-seat car.
+
+### Track B: is there enough platform space? (`08_part2_B_space.ipynb`)
+- My idea: density = people ÷ floor area. Data: Seoul Metro station areas (concourse and platform m²). Stairs and passages aren't in public data.
+- Result: spread over the whole platform, **every platform grades A** (best) at 8 AM. Tightest: 신림, ~5.5 m² per waiting person.
+- But if the crowd bunches into ~12% of 신림's platform (~24% if a train is skipped), it falls to grade D. → The problem isn't platform size; it's **where people stand**. Supports track C.
+
+### Track C: transfer doors (`09_part2_C_transfer_doors.ipynb`)
+- Data: 국토부 fast-transfer file (the car and door nearest each transfer passage; what Naver/Kakao use).
+- Estimate: at 사당, 교대, 충무로 and 신도림, the doors facing the transfer stairs carry ~6–20× an average door's load → ~15–48 s of getting on/off vs 3–7 s (Kim 2014 model). The slowest door sets the stop, so this is where trains lose time.
+- 충무로: line 4 → 3 transfer riders all aim for door 1 of car 5 or 7.
+- Next: a simple door simulator ("if X% move two cars over, how many seconds saved?").
+
+### Per-car crowding data: on hold
+- Searched for per-car crowding (needed to test RTCI and the no-seat car). Found: the 또타 and TMAP apps show it (real-time on line 2), and SKT's open API sells it (per car, 10-minute slots, ₩33 per call). Couldn't sign in to SKT → on hold. Backups: a formal information request (정보공개청구) to Seoul Metro, or collecting 또타 screenshots by hand.
+- Correction: I earlier presented Seoul's "~30% lower standard deviation after the 4-colour display" as evidence for my door-light idea. It's Seoul Metro/SKT's own claim about the **app**, not a test of platform lights, and not our result. RTCI is still untested by us.
+
 ## Research notes
 Format: My question → What I searched → What I found → How I could apply it
 
@@ -200,3 +259,20 @@ Format: My question → What I searched → What I found → How I could apply i
   - TCQSM: longer stops stretch the gap between trains, so fewer trains per hour.
   - Seoul Metro's 2004 "4-line queueing" campaign at 60 busy stations (교대, 신도림…), because two-line queues were making platforms more crowded and delaying trains.
 - **How I applied it:** SQ4 uses the Kim et al. model to turn on/off counts into seconds per stop, then the line capacity formula to turn seconds into trains per hour. The clash score and flow risk come from the two-way-flow research. The 4-line queueing campaign is a fix to test in Part 2.
+
+### 4. Off-peak pricing (for Track A)
+- **My question:** if people pay less outside the peak, do they actually move?
+- **Searched:** Singapore free pre-peak travel; Seoul 조조할인.
+- **Found:**
+  - Singapore (2013): free MRT rides into the city before 7:45 AM. About 7–8% fewer riders in the 8–9 AM peak, stable after two years (LTA, via Railway Gazette).
+  - Singapore North East Line (from Dec 2025): free morning off-peak rides; ~8% of commuters shifted out of 7:30–9 AM (LTA, Mar 2026).
+  - Seoul 조조할인 (since 27 Jun 2015): 20% off the base fare before 6:30 AM. In its first 100 days, ~2% of riders used it.
+- **How I applied it:** Track A compares these shifts with the share of line 2 peak riders who aren't commuting (~19%).
+
+### 5. Extra runs and no-seat cars in Seoul (for Track B)
+- **Found:** extra peak runs with spare trains: lines 2/3/5 +4 each (Apr 2023), line 4 +4 and line 7 +2 (Oct 2023), line 4 +2 (Jan 2024). No-seat car pilots: line 4 from 10 Jan 2024, line 7 from 16 May 2024, 1 car of 1 train each, priority seats kept.
+- **How I applied it:** a before/after test inside our data (line 4), with lines 1/3/5/6 as the comparison.
+
+### 6. Pedestrian level of service (for Track B)
+- **Found:** the Highway Capacity Manual grades waiting areas A–F by space per person (Fruin): A > 1.2 m², D 0.28–0.65 m², F ≤ 0.19 m².
+- **How I applied it:** graded each platform's space per waiting person at 8 AM.

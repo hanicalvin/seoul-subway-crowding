@@ -1,6 +1,8 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Part 1 done: Step 0, SQ1–SQ4 and the Bridge · Part 2 next)
+**Status:** 🚧 In progress (Part 1 done · Part 2 in progress: tracks A and B done, C started)
+
+**Why I started:** my commute goes through the 충무로 line 3 ↔ line 4 transfer, and it frustrated me every single time. This project began there.
 
 **Main question:** What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?
 
@@ -26,12 +28,18 @@
 | SQ4: Flow | Door bottlenecks are mostly at different stations from crowding; a few seconds at one station can cost ~1 train/hour. 충무로's problem is hidden from the data. | [findings](docs/findings.md) · [notebook](04_flow.ipynb) |
 | Bridge | Crowding is mostly **carried in from upstream** (demand). The model explains 37% of the differences between stations. | [findings](docs/findings.md) · [notebook](05_bridge_diagnosis.ipynb) |
 
-**Next (Part 2):** test what-if fixes at these spots, with rough costs, plus a simulation of the 충무로 line 3 ↔ 4 staircase (a bottleneck on my own commute).
+## Part 2: testing fixes (in progress)
+| Track | One-line answer so far | Details |
+|---|---|---|
+| A: Demand timing | ~19% of line 2 morning-peak trips aren't for work or school; an off-peak discount could realistically shift ~5–19%. | [findings](docs/findings.md) · [notebook](06_part2_A_demand_timing.ipynb) |
+| B: More space without buying trains | Extra runs cut line 4's worst spots by ~25 points more than comparison lines. Platforms aren't too small overall; people bunch. | [findings](docs/findings.md) · [extra runs](07_part2_B_extra_runs.ipynb) · [space](08_part2_B_space.ipynb) |
+| C: Inside the station | Doors facing transfer stairs carry ~6–20× the load (~15–48 s vs 3–7 s). Next: a door simulator. | [findings](docs/findings.md) · [notebook](09_part2_C_transfer_doors.ipynb) |
+| D: 충무로 | Line 4 → 3 transfer riders all aim for one door of car 5 or 7. | [findings](docs/findings.md) |
 
 ## Where to find things
-- [Findings](docs/findings.md): full results for every step
+- [Findings](docs/findings.md): full results for every step (Part 1 and Part 2)
 - [Data and method](docs/data-and-method.md): the plan, data sources and main caveats
-- [Related research](docs/research.md): studies behind my ideas (crowding lights, staircases, door flow)
+- [Related research](docs/research.md): studies behind my ideas (crowding lights, staircases, door flow, off-peak pricing, extra runs)
 - [References](docs/references.md): every source used
 - [`thinking-log.md`](thinking-log.md): my questions, how I worked through them, and my decisions
 - Notebooks:
@@ -41,7 +49,12 @@
   - [`03_capacity.ipynb`](03_capacity.ipynb): SQ3, train space per line vs. crowding
   - [`04_flow.ipynb`](04_flow.ipynb): SQ4, getting on/off, dwell time, line capacity, transfers, 충무로 ranking
   - [`05_bridge_diagnosis.ipynb`](05_bridge_diagnosis.ipynb): Bridge, regression ranking demand vs. capacity vs. flow, plus the diagnosis table
+  - [`06_part2_A_demand_timing.ipynb`](06_part2_A_demand_timing.ipynb): Track A, share of peak trips that aren't commuting
+  - [`07_part2_B_extra_runs.ipynb`](07_part2_B_extra_runs.ipynb): Track B, did extra runs lower crowding? (difference-in-differences)
+  - [`08_part2_B_space.ipynb`](08_part2_B_space.ipynb): Track B, platform space per waiting person
+  - [`09_part2_C_transfer_doors.ipynb`](09_part2_C_transfer_doors.ipynb): Track C, load and seconds at the doors facing transfer stairs
 - [`data_clean/`](data_clean/): cleaned data used by all later steps
+- [`data_clean_part2/`](data_clean_part2/): small Part 2 summary files (trip purpose, station areas, fast-transfer doors)
 
 ## Tools
 Google Colab (Python), Google Sheets, Tableau. AI-assisted with Claude.
