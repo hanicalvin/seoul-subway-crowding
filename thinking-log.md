@@ -107,6 +107,7 @@
 - Line link: line 7 picks up the most people at home stations (~86k, 7–9 AM); line 2 drops off the most at work stations (~133k).
 - Surprise: lines 8 and 4 are as crowded as line 7 with far fewer commuters → a capacity question for SQ3 (line 8 runs 6-car trains every 4.5 min; line 2 runs 10-car trains every 2.5 min).
 - Caveat: counts come from ticket gates, so people changing lines inside a station aren't counted. Seoul Metro's line 1 is only the short downtown section.
+- **Key insight (my realization):** SQ2 didn't explain the cause; it narrowed *where* the problem is, from a vague, large time window to 2 weekday hours plus a few corridors. This makes the "least cost" part of the main question realistic.
 
 ### Open questions
 - SQ2b (my idea): who lives where matters. One-room areas (students, young workers) vs. apartment areas like 반포 (wealthier) may commute to different places (반포 → 여의도 rather than 역삼) and may drive instead of taking the subway. Needs start-to-destination trip data + housing-type data. Checked: Seoul publishes both (수도권 생활이동: trips by neighbourhood, hour and purpose; housing-type and one-person household stats). Catch: the trip data is phone-based, so it covers all transport, not just the subway.
