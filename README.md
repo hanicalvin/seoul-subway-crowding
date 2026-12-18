@@ -5,6 +5,12 @@
 ## Main Question
 What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?
 
+> **🔍 Key finding so far: the problem is smaller than it looks**
+>
+> Seoul's subway isn't crowded all day, everywhere. The crowding is concentrated in **2 weekday hours (~8–9 AM and ~6–7 PM)**, which carry ~20% of the whole day's riders, and on **a few corridors** (e.g. 관악 → 강남 on line 2).
+>
+> **Why it matters:** fixes don't need to cover the whole system all day, only **2 hours × a few corridors**. That makes low-cost fixes (extra trains only at the peak, staggered work start times) realistic.
+
 ## Framework: 3 causes of crowding
 | Bucket | Meaning |
 |---|---|
