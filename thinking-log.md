@@ -109,6 +109,14 @@
 - Caveat: counts come from ticket gates, so people changing lines inside a station aren't counted. Seoul Metro's line 1 is only the short downtown section.
 - **Key insight (my realization):** SQ2 didn't explain the cause; it narrowed *where* the problem is, from a vague, large time window to 2 weekday hours plus a few corridors. This makes the "least cost" part of the main question realistic.
 
+### SQ3: Capacity
+- Notebook `03_capacity.ipynb`.
+- Checked the meaning of 100% before using it: 160 people per car (54 seats + 54 standing in the aisle + 52 by the doors), from Seoul city and news sources. This also explains "all seats taken" = 34% (54 ÷ 160).
+- Method: capacity = trains per hour × cars per train × 160. Then turned crowding % into people per hour at each line's worst weekday morning spot.
+- Result: line 2's worst spot (사당) carries ~56,000 people/hour at 147%; line 8's worst spot (강동구청) carries only ~18,000 at 143%. Line 8 has a third of line 2's train space (80 vs. 240 cars/hour). This answers the SQ2 surprise: line 8 is crowded because it's small, not because it's popular.
+- Takeaway: the crowded lines have different problems (demand vs. capacity), so they need different fixes. Feeds Part 2.
+- Caveats: people/hour is an estimate (assumes the busiest 30 min lasts an hour at the tightest gap); the schedule data is one snapshot (March 2024).
+
 ### Open questions
 - SQ2b (my idea): who lives where matters. One-room areas (students, young workers) vs. apartment areas like 반포 (wealthier) may commute to different places (반포 → 여의도 rather than 역삼) and may drive instead of taking the subway. Needs start-to-destination trip data + housing-type data. Checked: Seoul publishes both (수도권 생활이동: trips by neighbourhood, hour and purpose; housing-type and one-person household stats). Catch: the trip data is phone-based, so it covers all transport, not just the subway.
 
