@@ -72,6 +72,22 @@
 - Idea: color lights above platform doors showing how full each car is (see Research notes #1).
 - Idea: Chungmuro line 3 ↔ line 4 staircase, now a spotlight case study (see Research notes #2).
 
+## 2026-12-18 — Session 2: Step 0 (setup and cleaning)
+
+### What I did
+- Notebook `00_setup_and_cleaning.ipynb`: load the 18 raw files → standardize → keep lines 1–8 and Dec 2023 – Nov 2025 → check → save 5 cleaned files to `data_clean/`.
+- Crowding: two formats (Dec 2023 – Mar 2025 have a row-number column and write the line as "1"; Jun 2025 onward write "1호선") → one format. Blanks and 0 both mean "no train in that slot," so both are treated as blank. Correction to my Data collection note: the blank/0 split isn't old vs. new; Dec 2024 already used 0.
+- Train operations: flipped the sideways table; added trains per hour and cars per hour at rush hour.
+- Transfers: walking time "02:13" → seconds; renamed stations unified (총신대입구(이수) → 총신대입구, 올림픽공원(한국체대) → 올림픽공원).
+
+### Validation
+- My weekday peak per line matched the city's official numbers 16/16 (lines 1–8, 2023 and 2025).
+
+### Odd values
+- Sep 2025, 9:30pm, 164.3%: Saturday, line 5, 마포 (nearby 여의도, 여의나루, 공덕 also high) → likely a Yeouido event. Real, so kept. The main analysis uses weekday rush hours anyway.
+- 공덕 transfers: normally ~96–99k per weekday, but 66,312 in Dec 2023 (same as its Saturday value) and 71,753 in Mar 2025 → likely recording errors. 당산 and 대림 have identical Dec 2023 Sunday counts (39,631).
+- Decision: keep them, flag them as `suspect`, and leave them out of calculations. The citywide effect is tiny (4 of 438 rows), but including them would make 공덕's average ~10% too low (88k vs. 98k).
+
 ## Research notes
 Format: My question → What I searched → What I found → How I could apply it
 
@@ -84,7 +100,8 @@ Format: My question → What I searched → What I found → How I could apply i
   - Netherlands (NS/ProRail): a 180 m LED screen along the platform shows train position, number of cars, and where to board.
   - Seoul metro study (cited in the Stockholm paper): 77% of riders choose a car on purpose, mostly to shorten their walk at the destination. Lights would have to compete with this habit.
   - Caution: a recent study found crowding displays can cause unexpected shifts and rushed movement on the platform.
-- **How I could apply it:** a what-if in SQ5 (a cheap fix compared with adding trains). In a door/platform simulator, test how much spreading out cuts boarding time. Seoul already collects car-level crowding (SKT/TMAP), so the data side exists.
+- **Does it actually help?** Yes, but modestly. In Stockholm, on already-crowded trains, boarding of the worst car fell 4.3 percentage points (roughly 30 → 26 of every 100 people). The effect is limited because habit beats information (people pick the door nearest their exit), the info often comes too late to move on a packed platform, and it can cause rushed sideways movement. It helps more when shown early (at the stairs or platform entrance) and when crowding is very uneven between cars. Passengers like having it. I found no study measuring how many seconds it saves at the doors.
+- **How I could apply it:** Part 2 (SQ5). Frame it as a cheap fix with a small but real effect, and use the simulator to estimate what that small shift is worth in boarding time at the Part 1 hotspots.
 
 ### 2. Chungmuro line 3 ↔ line 4 staircase (from my own commute)
 - **My question:** One staircase carries people going up and down at once. When line 3 and line 4 trains arrive together, people collide and miss trains.
