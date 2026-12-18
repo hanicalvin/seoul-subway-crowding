@@ -23,6 +23,9 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 
 5. What-ifs: How much would each fix help, and roughly what would it cost? (scenario math + simulation inspired by the Steffen method)
 
+## Spotlight case study
+**Chungmuro (충무로) line 3 ↔ line 4 transfer:** one staircase with people going up and down at once. A bottleneck I experience on my own commute, examined up close: where it ranks in the citywide data, plus a transfer-corridor simulation of fixes.
+
 ## Data (lines 1–8, Seoul Metro)
 - Crowding in 30-minute blocks (data.seoul.go.kr)
 - Hourly boarding/alighting counts by station (data.seoul.go.kr)
