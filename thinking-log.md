@@ -88,7 +88,7 @@
 - 공덕 transfers: normally ~96–99k per weekday, but 66,312 in Dec 2023 (same as its Saturday value) and 71,753 in Mar 2025 → likely recording errors. 당산 and 대림 have identical Dec 2023 Sunday counts (39,631).
 - Decision: keep them, flag them as `suspect`, and leave them out of calculations. The citywide effect is tiny (4 of 438 rows), but including them would make 공덕's average ~10% too low (88k vs. 98k).
 
-## 2026-12-18 — Session 2 (cont.): SQ1–SQ4
+## 2026-12-18 — Session 2 (cont.): SQ1–SQ4 and the Bridge
 
 ### SQ1: Where and when is crowding worst?
 - Notebook `01_where_when_worst.ipynb`. Averaged the 8 snapshots into one value per station + direction + 30-min slot. Hotspots = one row per station + direction at its worst time (otherwise one station fills the list at 7:30, 8:00, 8:30…).
@@ -138,6 +138,24 @@
 - Data quirk: at 충무로 all gate counts are booked under line 4 (line 3 ≈ 0); same at 연신내 (booked under line 3).
 - Caveats: per-door numbers are averages (both directions, all doors, all days), so the busiest door is worse; correlation is partly circular and doesn't prove cause.
 - Correction logged: my notebook text first said "10 → 20 people adds ~8 s"; the right number is ~6 s. Fixed.
+
+### SQ1 revisit: hotspot stability
+- Added Step 6 to `01_where_when_worst.ipynb`: each station + direction's weekday peak in all 8 snapshots → mean, standard deviation (SD: how much it jumps around), and SD ÷ mean.
+- The pattern barely changes: the typical station's peak moves ~2.2 points between snapshots.
+- Steady hotspots (high mean, low SD): line 2 (사당 SD 4.2, in the Top 10 in 8 of 8; 방배, 서초 SD ~2.4) and line 7 (중곡, 어린이대공원, 군자, 철산). Structural problems.
+- Jumpy hotspots: line 4 north (한성대입구, 성신여대입구, 혜화), ~126–166% between snapshots (SD ~10–12). I can't tell why from this data; flagged, not explained.
+- Note: this ranking uses each snapshot's own daily peak, so a few stations (몽촌토성, 한성대입구) appear that weren't in the original Top 10.
+
+### Bridge: which cause matters most?
+- Notebook `05_bridge_diagnosis.ipynb`. Multiple regression: 8 AM crowding (about 540 station + direction rows) explained by demand, capacity and flow variables from SQ2–SQ4, all standardized.
+- v1, station-level causes only: R² = 0.06. Too weak to trust. Why: crowding is measured on the train as it leaves, and most riders boarded at earlier stations (like 동대문 in SQ1). The model was missing "how full the train already was".
+- My reaction: I wanted the fix (option A) but worried it was beyond me. The idea turned out simple, like a bus: the load leaving a stop = everyone who got on earlier − everyone who already got off. Claude did the technical part (direction order, the line 2 loop, the line 5 branches).
+- v2, + upstream load with riders split 50/50 between directions: R² = 0.20.
+- v3, riders split by "where the jobs are" (boarders head toward the side where more people get off at 8 AM): R² = 0.29. Predicted vs. real crowding improved from r = 0.48 to 0.59.
+- v4, log version (crowding = people ÷ space is dividing; logs turn it into subtracting so a regression can handle it): R² = 0.37. Final model.
+- Results: demand carried in from upstream dominates (removing demand: 37% → 5%; capacity or flow: almost no change). One SD more "already on board" ≈ 58% more crowding. Line 2 hotspots (사당, 방배, 서초) = demand.
+- Limits: capacity comes out backwards (more space → more crowding), because gate counts miss transfer riders, who are biggest on lines 2 and 4 (also the high-capacity lines). Line 7 and 8 hotspots are badly under-predicted (e.g. 강동구청: predicted ~43% vs. 133%), likely transfers from lines 2 and 5 at 잠실 and 천호. Don't trust the model's capacity/flow labels; SQ3 stays the capacity evidence.
+- Decision: stop at v4 (option A) and report it with these limits. Adding transfer riders would need more assumptions for smaller gains.
 
 ### Open questions
 - SQ2b (my idea): who lives where matters. One-room areas (students, young workers) vs. apartment areas like 반포 (wealthier) may commute to different places (반포 → 여의도 rather than 역삼) and may drive instead of taking the subway. Needs start-to-destination trip data + housing-type data. Checked: Seoul publishes both (수도권 생활이동: trips by neighbourhood, hour and purpose; housing-type and one-person household stats). Catch: the trip data is phone-based, so it covers all transport, not just the subway.
