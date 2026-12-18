@@ -88,7 +88,7 @@
 - 공덕 transfers: normally ~96–99k per weekday, but 66,312 in Dec 2023 (same as its Saturday value) and 71,753 in Mar 2025 → likely recording errors. 당산 and 대림 have identical Dec 2023 Sunday counts (39,631).
 - Decision: keep them, flag them as `suspect`, and leave them out of calculations. The citywide effect is tiny (4 of 438 rows), but including them would make 공덕's average ~10% too low (88k vs. 98k).
 
-## 2026-12-18 — Session 2 (cont.): SQ1 and SQ2
+## 2026-12-18 — Session 2 (cont.): SQ1–SQ4
 
 ### SQ1: Where and when is crowding worst?
 - Notebook `01_where_when_worst.ipynb`. Averaged the 8 snapshots into one value per station + direction + 30-min slot. Hotspots = one row per station + direction at its worst time (otherwise one station fills the list at 7:30, 8:00, 8:30…).
@@ -116,6 +116,28 @@
 - Result: line 2's worst spot (사당) carries ~56,000 people/hour at 147%; line 8's worst spot (강동구청) carries only ~18,000 at 143%. Line 8 has a third of line 2's train space (80 vs. 240 cars/hour). This answers the SQ2 surprise: line 8 is crowded because it's small, not because it's popular.
 - Takeaway: the crowded lines have different problems (demand vs. capacity), so they need different fixes. Feeds Part 2.
 - Caveats: people/hour is an estimate (assumes the busiest 30 min lasts an hour at the tightest gap); the schedule data is one snapshot (March 2024).
+
+### Plan update (after SQ3)
+- My keyword "theory and study" for SQ4 → found dwell-time research (stop time depends on people getting off, getting on, and how crowded the train already is; the slowest door holds the whole train). Details → Research notes #3.
+- Decided to add formulas: line capacity (trains per hour = 3600 ÷ gap in seconds; longer stops → bigger gap → fewer trains) and a dwell time model. A Seoul-measured model exists (Kim et al. 2014, Journal of the Korean Society for Railway, line 2 + Bundang line); I need to verify its exact equation before using it. Backup: Puong's Boston model, labelled as borrowed.
+- Decided to add statistics: correlation in SQ4, multiple regression for the Bridge (which cause matters most), standard deviation to revisit SQ1 stability. Caveat to state: these show relationships, not proof of cause, and the causes overlap.
+
+### SQ4: Flow
+- Notebook `04_flow.ipynb`.
+- My keyword "theory and study" → found dwell-time research (Research notes #3). Then asked whether there are formulas, and whether there are statistical formulas too. Decided: line capacity formula + Seoul dwell time model in SQ4; correlation in SQ4; regression for the Bridge; standard deviation to revisit SQ1.
+- Verified the Seoul model in the original PDF before using it: T = 2.943·CGI + 1.175·P^0.8165 − 1.026 (Kim et al. 2014, Eq. 8). A text extract had shown a wrong shape, so checking the original mattered.
+- My question: the paper is hard to read; is it OK to use the formula without understanding every step? Answer I agreed with: yes, if I know what goes in and out, where it was measured (Seoul line 2 + Bundang, 2012), its limits (up to ~90 people per door, standard 1,300 mm door, only the get-on/off part of the stop), whether my case fits, and I cite it.
+- Results:
+  - Busiest doors at 8 AM: 가산디지털단지, 구로디지털단지, 역삼 (~13,000 on+off). But most are one-way (역삼: ~11,800 off vs ~900 on).
+  - Clash score (smaller of on/off): 구로디지털단지, 잠실, 신도림, 서울역, 홍대입구 at 8 AM; line 2 has 9 of the top 10. Evening clashes are bigger (잠실 7,956).
+  - Dwell model: the number of people matters far more than crowding (100% → 150% adds ~1.5 s; 10 → 20 people per door adds ~6 s). Line 8's 문정 has the slowest stop (small trains → more people per door).
+  - Line capacity: a few extra seconds at a line's slowest station ≈ up to 1 train/hour (line 7: ~1,300 places/hour). Rough, errors both ways.
+  - Flow risk (clash × crowding): 장지, 잠실, 강동구청, 천호, 구로디지털단지. Correlation of flow with crowding is weak (rho ≈ +0.2) → mostly different stations, different problems.
+  - Transfers: 신도림 ~274,000/day (#1). 신도림, 서울역, 잠실, 사당 carry gate traffic + transfers + crowding at once.
+  - 충무로: ordinary at the gates (clash rank 126 of 284), but #8 of 73 for transfers (~141,000/day) with a 14-second official walk. The data assumes an empty staircase → needs the Part 2 simulation.
+- Data quirk: at 충무로 all gate counts are booked under line 4 (line 3 ≈ 0); same at 연신내 (booked under line 3).
+- Caveats: per-door numbers are averages (both directions, all doors, all days), so the busiest door is worse; correlation is partly circular and doesn't prove cause.
+- Correction logged: my notebook text first said "10 → 20 people adds ~8 s"; the right number is ~6 s. Fixed.
 
 ### Open questions
 - SQ2b (my idea): who lives where matters. One-room areas (students, young workers) vs. apartment areas like 반포 (wealthier) may commute to different places (반포 → 여의도 rather than 역삼) and may drive instead of taking the subway. Needs start-to-destination trip data + housing-type data. Checked: Seoul publishes both (수도권 생활이동: trips by neighbourhood, hour and purpose; housing-type and one-person household stats). Catch: the trip data is phone-based, so it covers all transport, not just the subway.
@@ -145,3 +167,15 @@ Format: My question → What I searched → What I found → How I could apply i
   - PLoS ONE (2018): the capacity of two-way pedestrian streams depends on conflicts with the opposite flow and on people forming lanes.
   - Scientific Reports (2024): studies "deadlocks" in two-way flow on stairs.
 - **How I could apply it:** a spotlight case study, bigger than an example but smaller than the main question. Show where Chungmuro ranks in the citywide data (whatever the result), then simulate fixes like separate up/down lanes or offset line 3/4 arrival times (simulator B). Limit: no public stair-level counts, so the simulation needs assumptions.
+
+### 3. Dwell time and two-way flow at the doors (for SQ4)
+- **My question:** When lots of people get off and on at the same time, does that slow the trains down, and is there a theory or formula for it?
+- **Searched:** dwell time models, boarding/alighting at the platform–train interface, Seoul studies on 승하차 시간.
+- **Found:**
+  - A stop has three parts: getting on/off, doors opening and closing, and a safety check; the slowest door sets the stop for the whole train (Fang et al. 2019, UCL).
+  - Classic models (Lin & Wilson 1992; Puong 2000, Boston) use people getting off, people getting on, and people already on board.
+  - Kim et al. (2014): a model measured on Seoul line 2 and the Bundang line (958 measurements, 2012). Foreign models don't fit Korean riders, who get on and off at the same time.
+  - Seriani et al. (2019): lab experiments; boarders step aside for people getting off, people getting off form lanes, and door flow drops once the train passes ~4 people per m².
+  - TCQSM: longer stops stretch the gap between trains, so fewer trains per hour.
+  - Seoul Metro's 2004 "4-line queueing" campaign at 60 busy stations (교대, 신도림…), because two-line queues were making platforms more crowded and delaying trains.
+- **How I applied it:** SQ4 uses the Kim et al. model to turn on/off counts into seconds per stop, then the line capacity formula to turn seconds into trains per hour. The clash score and flow risk come from the two-way-flow research. The 4-line queueing campaign is a fix to test in Part 2.

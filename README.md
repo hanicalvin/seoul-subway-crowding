@@ -1,6 +1,6 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Step 0, SQ1, SQ2 and SQ3 done)
+**Status:** 🚧 In progress (Step 0 and SQ1–SQ4 done)
 
 ## Main Question
 What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?
@@ -21,11 +21,19 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 ## Sub-questions
 **Part 1: Find the correct problem**
 1. Where and when is crowding worst?
+   - Revisit: how stable is each hotspot over the 8 snapshots (standard deviation)?
 2. Demand: How sharp is the rush-hour peak, and who travels from where to where?
    - 2a: Home vs. work stations (morning ratio of people getting off to people getting on)
    - 2b: Who lives where (one-room areas vs. apartment areas) and where they commute (needs start-to-destination trip data, which Seoul publishes)
 3. Capacity: Are the most crowded spots the ones with fewer trains?
 4. Flow: Which stations have the most people getting on and off at the same time?
+   - Clash score (people getting on and off at once) and flow risk (clash × train already crowded)
+   - Dwell time model: how long trains stop at each station (Seoul-measured model if verified, otherwise Boston model, labelled)
+   - Line capacity: extra stop time → fewer trains per hour on the whole line
+   - Correlation: do high-clash stations also have high crowding?
+   - Transfer stations and the 충무로 spotlight ranking
+
+**Bridge: diagnosis table**: multiple regression of crowding on demand, capacity and flow → which cause matters most where
 
 **Part 2: Test fixes**
 
@@ -50,6 +58,13 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 - Two crowded lines, **two different problems**. Line 2 carries ~56,000 people/hour at its worst morning spot (**demand**). Line 8 is just as crowded (143%) while carrying only ~18,000 (**capacity**: 6-car trains every 4.5 min, a third of line 2's train space).
 - → Different lines need different fixes: line 8 needs more train space, line 2 needs its demand spread out.
 
+**SQ4: Flow** (`04_flow.ipynb`)
+- Flow problems are mostly at **different stations** from the crowding hotspots (correlation only +0.2, a weak link). The biggest two-way "swap" stations are 구로디지털단지, 잠실, 신도림 and 서울역.
+- A few stations have **both** problems: line 8 (장지, 강동구청, 천호), 잠실 and 사당 → priority targets for Part 2.
+- Using a dwell time model measured in Seoul (Kim et al. 2014), a few extra seconds at a line's slowest station costs up to **~1 train per hour** on the whole line (~1,300 places/hour on line 7). Speeding up one platform is a cheap way to add capacity.
+- Line 8 has the longest stops (small trains → more people per door), linking back to SQ3.
+- 충무로 looks ordinary at the ticket gates but has ~141,000 transfers a day (#8 of 73) through a 14-second walk. The official data assumes an empty staircase and can't see the up/down collision → needs the Part 2 simulation.
+
 ## Related research
 Ideas from my own commute, connected to existing studies. Details in `thinking-log.md` → Research notes.
 
@@ -65,6 +80,14 @@ Ideas from my own commute, connected to existing studies. Details in `thinking-l
 - *PLoS ONE* (2018): the capacity of two-way pedestrian streams depends on conflicts with the opposite flow and on people forming lanes.
 - *Scientific Reports* (2024): "deadlocks" in two-way flow on stairs.
 
+**Dwell time and door flow (SQ4)**
+- Kim et al. (2014, *Journal of the Korean Society for Railway*): a get-on/off time model measured on Seoul line 2 and the Bundang line. Foreign models don't fit because Korean riders get on and off at the same time. Used in SQ4.
+- Lin & Wilson (1992) and Puong (2000): the classic dwell time models from Boston; stop time depends on people getting off, getting on, and people already on board.
+- Fang et al. (2019, UCL): a stop has three parts (getting on/off, doors, safety check), and the slowest door sets the stop for the whole train.
+- *Transit Capacity and Quality of Service Manual* (TCRP Report 165): longer stops → bigger gap between trains → fewer trains per hour.
+- Seriani, Fernandez, Luangboriboon & Fujiyama (2019, *Journal of Advanced Transportation*): lab experiments on two-way flow at train doors; flow drops once the train passes ~4 people per m².
+- Seoul Metro "4-line queueing" campaign (2004): at 60 busy stations, waiting in four lines instead of two to reduce platform crowding and delays. A fix idea for Part 2.
+
 **Project foundation**
 - Steffen & Hotchkiss (*Journal of Air Transport Management*): airplane boarding methods tested experimentally; the inspiration for testing boarding rules with simulation.
 
@@ -77,6 +100,33 @@ Ideas from my own commute, connected to existing studies. Details in `thinking-l
 
 Raw files aren't in this repo; download them from the links above. Cleaned data is in `data_clean/`.
 
+
+## References
+Every number, formula and study used in this project. Notebooks also cite sources next to each formula.
+
+**Data**
+- Seoul Metro (서울교통공사) open data, data.seoul.go.kr: crowding in 30-minute blocks, hourly boarding/alighting by station, train operations, transfer counts, transfer distances/times (links in the Data section).
+- Seoul city crowding statistics (used to validate the cleaned data).
+
+**Standards and formulas**
+- 100% crowding = 160 people per car (54 seats + 54 standing in the aisle + 52 by the doors): Seoul Metropolitan Government, 내 손안에 서울 (mediahub.seoul.go.kr/archives/1068157); YTN, 1 Nov 2023.
+- Kim, J., Kim, M.S., Hong, J.S., Cho, Y.H., & Kim, T. (2014). 도시철도 열차 승하차시간 분석에 관한 연구 (An Analysis of Boarding and Alighting Times for Urban Railway Vehicles). *Journal of the Korean Society for Railway*, 17(3), 210–215. Eq. (8): T = 2.943·CGI + 1.175·P^0.8165 − 1.026.
+- Transportation Research Board (2013). *Transit Capacity and Quality of Service Manual*, 3rd ed. (TCRP Report 165), ch. 3 and 8.
+
+**Studies**
+- Fang, J. et al. (2019). Modelling Passenger Distribution on Metro Platforms Based on Passengers' Choices for Boarding Cars. UTSG, University College London.
+- Fujiyama, T. & Tyler, N. (2009). *Environment and Planning B*. (Bidirectional pedestrian flow on stairs.)
+- Lin, T. & Wilson, N. (1992). Dwell time model for light rail, Boston.
+- Peftitsi, S., Jenelius, E. & Cats, O. (2022). *Transportation Research Part A*, 166. (Real-time crowding information, simulation.)
+- Puong, A. (2000). *Dwell Time Model and Analysis for the MBTA Red Line*. MIT.
+- Seriani, S., Fernandez, R., Luangboriboon, N. & Fujiyama, T. (2019). Exploring the Effect of Boarding and Alighting Ratio on Passengers' Behaviour at Metro Stations by Laboratory Experiments. *Journal of Advanced Transportation*.
+- Steffen, J. & Hotchkiss, J. *Journal of Air Transport Management*. (Airplane boarding experiments.)
+- Zhang, Y., Jenelius, E. & Kottenhoff, K. (2017). *Public Transport*, 9(3). (Stockholm real-time crowding information pilot.)
+- *PLoS ONE* (2018) and *Scientific Reports* (2024): two-way pedestrian flow capacity and deadlocks on stairs.
+- Seoul Metro / 내 손안에 서울 (2004): "4열 승차대기" (4-line queueing) campaign.
+- Segye Ilbo (Feb 2024): commuter account of 충무로 transfer crowding.
+- NS/ProRail (Netherlands): platform screen showing train position and where to board.
+
 ## Files
 - `thinking-log.md`: my questions, how I worked through them, and my decisions
 - `00_setup_and_cleaning.ipynb`: Step 0, loading, cleaning, and validating the data
@@ -84,6 +134,7 @@ Raw files aren't in this repo; download them from the links above. Cleaned data 
 - `01_where_when_worst.ipynb`: SQ1, where and when crowding is worst
 - `02_demand.ipynb`: SQ2, rush-hour peak and home vs. work stations
 - `03_capacity.ipynb`: SQ3, train space per line vs. crowding
+- `04_flow.ipynb`: SQ4, getting on/off, dwell time, line capacity, transfers, 충무로 ranking
 
 ## Tools
 Google Colab (Python), Google Sheets, Tableau. AI-assisted with Claude.
