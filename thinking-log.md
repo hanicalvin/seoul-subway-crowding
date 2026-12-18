@@ -69,5 +69,30 @@
 
 ### Open questions
 - Which simulator level for Part 2?
-- Idea: color lights above each platform door showing how full the arriving car is (Korea already shows 여유/혼잡 in apps). Would waiting passengers spread out along the platform before the train arrives? Right now people wait near the stairs they came down, where lines are long, or where the transfer exit is closest. Related research: "real-time crowding information" (RTCI), e.g. a Stockholm metro pilot and a 2022 simulation study.
-- Idea: Chungmuro (충무로) line 3 ↔ line 4 transfer. One staircase carries people going up and down at the same time, so passengers miss trains. Seoul Metro lists this transfer as only 17 m / 14 sec. Related research: bidirectional (counter-flow) pedestrian movement on stairs.
+- Idea: color lights above platform doors showing how full each car is (see Research notes #1).
+- Idea: Chungmuro line 3 ↔ line 4 staircase, now a spotlight case study (see Research notes #2).
+
+## Research notes
+Format: My question → What I searched → What I found → How I could apply it
+
+### 1. Color lights above platform doors
+- **My question:** People waiting on the platform can't tell which car of the arriving train is full. If a light above each door showed 여유/혼잡, would people spread out before the train arrives?
+- **Searched:** "real-time crowding information" (RTCI), platform crowding displays.
+- **Found:**
+  - Stockholm metro pilot (Public Transport journal): crowding for each car of the next train was shown on a display and through speakers for 6 days. On already-crowded trains, boarding of the most crowded car fell ~4 percentage points and shifted to the next car. It works, but the effect is modest.
+  - Peftitsi, Jenelius & Cats (2022, Transportation Research Part A): a simulation where RTCI evens out crowding between cars; the benefit grows with demand, but only up to a point.
+  - Netherlands (NS/ProRail): a 180 m LED screen along the platform shows train position, number of cars, and where to board.
+  - Seoul metro study (cited in the Stockholm paper): 77% of riders choose a car on purpose, mostly to shorten their walk at the destination. Lights would have to compete with this habit.
+  - Caution: a recent study found crowding displays can cause unexpected shifts and rushed movement on the platform.
+- **How I could apply it:** a what-if in SQ5 (a cheap fix compared with adding trains). In a door/platform simulator, test how much spreading out cuts boarding time. Seoul already collects car-level crowding (SKT/TMAP), so the data side exists.
+
+### 2. Chungmuro line 3 ↔ line 4 staircase (from my own commute)
+- **My question:** One staircase carries people going up and down at once. When line 3 and line 4 trains arrive together, people collide and miss trains.
+- **Searched:** news on Chungmuro transfer crowding; "bidirectional pedestrian flow on stairs."
+- **Found:**
+  - Segye Ilbo (Feb 2024): a commuter describes chaos when both lines' trains arrive at about the same time: people running, bumping, getting caught in doors.
+  - Seoul Metro data: the transfer is only 17 m / 14 sec, with ~140,000 transfers per weekday (#8 of 73 stations).
+  - Fujiyama & Tyler (2009): on stairs, people swerve at the start of a flight to avoid someone already coming the other way.
+  - PLoS ONE (2018): the capacity of two-way pedestrian streams depends on conflicts with the opposite flow and on people forming lanes.
+  - Scientific Reports (2024): studies "deadlocks" in two-way flow on stairs.
+- **How I could apply it:** a spotlight case study, bigger than an example but smaller than the main question. Show where Chungmuro ranks in the citywide data (whatever the result), then simulate fixes like separate up/down lanes or offset line 3/4 arrival times (simulator B). Limit: no public stair-level counts, so the simulation needs assumptions.
