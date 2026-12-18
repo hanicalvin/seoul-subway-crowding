@@ -88,6 +88,29 @@
 - 공덕 transfers: normally ~96–99k per weekday, but 66,312 in Dec 2023 (same as its Saturday value) and 71,753 in Mar 2025 → likely recording errors. 당산 and 대림 have identical Dec 2023 Sunday counts (39,631).
 - Decision: keep them, flag them as `suspect`, and leave them out of calculations. The citywide effect is tiny (4 of 438 rows), but including them would make 공덕's average ~10% too low (88k vs. 98k).
 
+## 2026-12-18 — Session 2 (cont.): SQ1 and SQ2
+
+### SQ1: Where and when is crowding worst?
+- Notebook `01_where_when_worst.ipynb`. Averaged the 8 snapshots into one value per station + direction + 30-min slot. Hotspots = one row per station + direction at its worst time (otherwise one station fills the list at 7:30, 8:00, 8:30…).
+- My input: rush hours probably differ by day → compared weekday / Saturday / Sunday. They do: weekdays have two spikes (8:00 and 18:00, avg ~60%); Saturday has one gentle peak (16:30, 47%); Sunday stays below 34% (all seats taken).
+- My input: use people getting on/off to guess *why* a hotspot is crowded → two kinds:
+  - Crowded because many board there: 가산디지털단지 (line 7) at 6 PM, 9,693 on vs. 1,174 off per day.
+  - Arriving already full: 동대문 (line 4) at 8:30, only 245 on vs. 2,083 off, yet still 141%.
+  - Caveat: on/off counts are both directions combined and all days of the month.
+- Stability: only 사당 (line 2, outer loop) was in the Top 10 in all 8 snapshots. The Top 10 are all within 141–147%, so the group matters more than the exact order.
+- Lesson: too much output at once was hard to follow → summarize in 2–3 sentences first, then go step by step.
+
+### SQ2: Demand
+- Notebook `02_demand.ipynb`.
+- Peak ratio (share of the day in the busiest hour): 8–9 AM = 9.7% and 6–7 PM = 10.1% of the day; an even spread would be ~5%. At 가산디지털단지, 서대문 and 문정, 17% of the whole day arrives in the 8 AM hour.
+- My idea (SQ2a): homes and offices are in different places (직주불균형, jobs-housing imbalance), e.g. 신림 one-rooms → 강남 offices, so line 2 is packed. Measured with the 7–9 AM ratio of people getting off ÷ getting on: home < 0.5, work > 2 (my rule of thumb, not an official standard). Result: 108 home, 104 mixed, 66 work stations. 5 of the top 10 home stations are on line 2 in 관악 (신림, 서울대입구, 신대방, 낙성대, 봉천). Work stations cluster in 4 districts: downtown, Gangnam, 여의도, 가산.
+- Line link: line 7 picks up the most people at home stations (~86k, 7–9 AM); line 2 drops off the most at work stations (~133k).
+- Surprise: lines 8 and 4 are as crowded as line 7 with far fewer commuters → a capacity question for SQ3 (line 8 runs 6-car trains every 4.5 min; line 2 runs 10-car trains every 2.5 min).
+- Caveat: counts come from ticket gates, so people changing lines inside a station aren't counted. Seoul Metro's line 1 is only the short downtown section.
+
+### Open questions
+- SQ2b (my idea): who lives where matters. One-room areas (students, young workers) vs. apartment areas like 반포 (wealthier) may commute to different places (반포 → 여의도 rather than 역삼) and may drive instead of taking the subway. Needs start-to-destination trip data + housing-type data. Checked: Seoul publishes both (수도권 생활이동: trips by neighbourhood, hour and purpose; housing-type and one-person household stats). Catch: the trip data is phone-based, so it covers all transport, not just the subway.
+
 ## Research notes
 Format: My question → What I searched → What I found → How I could apply it
 

@@ -1,6 +1,6 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Step 0 done: data cleaned and validated)
+**Status:** 🚧 In progress (Step 0, SQ1 and SQ2 done)
 
 ## Main Question
 What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?
@@ -15,7 +15,9 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 ## Sub-questions
 **Part 1: Find the correct problem**
 1. Where and when is crowding worst?
-2. Demand: How sharp is the rush-hour peak?
+2. Demand: How sharp is the rush-hour peak, and who travels from where to where?
+   - 2a: Home vs. work stations (morning ratio of people getting off to people getting on)
+   - 2b: Who lives where (one-room areas vs. apartment areas) and where they commute (needs start-to-destination trip data, which Seoul publishes)
 3. Capacity: Are the most crowded spots the ones with fewer trains?
 4. Flow: Which stations have the most people getting on and off at the same time?
 
@@ -26,6 +28,17 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 
 ## Spotlight case study
 **Chungmuro (충무로) line 3 ↔ line 4 transfer:** one staircase with people going up and down at once. A bottleneck I experience on my own commute, examined up close: where it ranks in the citywide data, plus a transfer-corridor simulation of fixes.
+
+## Findings so far
+**SQ1: Where and when is crowding worst?** (`01_where_when_worst.ipynb`)
+- Weekdays peak at **8:00 and 18:00**; weekends have no rush (Saturday peaks gently at 16:30, Sunday stays below "all seats taken").
+- The worst spots are on **lines 2 and 7**, especially around **사당, 서초 and 방배** (line 2). Only 사당 (outer loop, 8:30) was in the Top 10 in all 8 snapshots.
+- Two kinds of hotspot: crowded because **many board there** (가산디지털단지 at 6 PM) or because the train **arrives already full** (동대문, line 4).
+
+**SQ2: Demand** (`02_demand.ipynb`)
+- Two hours (8–9 AM and 6–7 PM) carry **~20% of the whole day's riders**; an even spread would be ~5% per hour.
+- Homes and offices are in different places: home stations like 신림 and 서울대입구, work stations like 역삼, 강남, 을지로입구, 여의도 and 가산. **Line 7 picks up** the most people from home areas; **line 2 delivers** the most to office areas.
+- Lines 8 and 4 are just as crowded with fewer commuters, so demand isn't the whole story. Capacity is next (SQ3).
 
 ## Related research
 Ideas from my own commute, connected to existing studies. Details in `thinking-log.md` → Research notes.
@@ -58,7 +71,8 @@ Raw files aren't in this repo; download them from the links above. Cleaned data 
 - `thinking-log.md`: my questions, how I worked through them, and my decisions
 - `00_setup_and_cleaning.ipynb`: Step 0, loading, cleaning, and validating the data
 - `data_clean/`: cleaned data used by all later steps
-- One file per sub-question (coming)
+- `01_where_when_worst.ipynb`: SQ1, where and when crowding is worst
+- `02_demand.ipynb`: SQ2, rush-hour peak and home vs. work stations
 
 ## Tools
 Google Colab (Python), Google Sheets, Tableau. AI-assisted with Claude.
