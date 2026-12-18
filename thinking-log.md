@@ -56,6 +56,18 @@
 - I'll pick one common time period so the numbers line up.
 - I haven't confirmed the exact columns yet; I'll check them in Step 0.
 
+### Data collection
+- My workspace couldn't reach data.seoul.go.kr, so I downloaded the files through Chrome and attached them.
+- Crowding: 8 files (Dec 2023 – Nov 2025). The format changed in mid-2025: row-number column, line written as "1" vs "1호선", blanks vs 0 for no service. Dec 2024 has extra spaces in day names; Mar 2025 is .xlsx.
+- Ridership: 1 file, Jan 2015 – Nov 2026, monthly by station and hour (31.7 MB). Keep Dec 2023 – Nov 2025 and lines 1–8. These are gate card taps, so transfers inside stations aren't counted.
+- Train operations: Mar 2024, the only file in my period. A sideways table with text values like "2.5(7.0/10.0)".
+- Transfer counts: 6 files (no Mar/Jun 2024). Column names and some station names change between files.
+- Transfer distance/time: Mar 2025, 140 connections. Walking time is stored as text ("02:13").
+- Seoul city's crowding survey turned out to be the weekday peak per line from the same Seoul Metro data (matched exactly for 2023 and 2025), so it's not a separate source. Kept as a validation check.
+- Possible data errors to check: Sep 2025 crowding peak at 9:30pm (164.3%); Dec 2023 transfers: 공덕 weekday = Saturday exactly, and 당산 and 대림 have identical Sunday counts.
+- All files use Korean Windows encoding (cp949).
+
 ### Open questions
-- Which common time period?
 - Which simulator level for Part 2?
+- Idea: color lights above each platform door showing how full the arriving car is (Korea already shows 여유/혼잡 in apps). Would waiting passengers spread out along the platform before the train arrives? Right now people wait near the stairs they came down, where lines are long, or where the transfer exit is closest. Related research: "real-time crowding information" (RTCI), e.g. a Stockholm metro pilot and a 2022 simulation study.
+- Idea: Chungmuro (충무로) line 3 ↔ line 4 transfer. One staircase carries people going up and down at the same time, so passengers miss trains. Seoul Metro lists this transfer as only 17 m / 14 sec. Related research: bidirectional (counter-flow) pedestrian movement on stairs.
