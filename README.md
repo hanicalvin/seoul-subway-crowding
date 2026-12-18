@@ -1,6 +1,6 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Session 1: planning)
+**Status:** 🚧 In progress (Step 0 done: data cleaned and validated)
 
 ## Main Question
 What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?
@@ -35,6 +35,7 @@ Ideas from my own commute, connected to existing studies. Details in `thinking-l
 - Peftitsi, Jenelius & Cats (2022, *Transportation Research Part A*): a simulation where RTCI evens out crowding between cars; the benefit grows with demand, up to a point.
 - Netherlands (NS/ProRail): a 180 m LED screen along the platform showing train position, cars, and where to board.
 - Seoul metro study: 77% of riders choose a car on purpose, mostly to shorten their walk at the destination. Any display has to compete with this habit.
+- Bottom line: a small but real effect (~4 points shifted in Stockholm). It works best when shown early and when crowding is uneven between cars. I'll test it in Part 2 at the worst stations found in Part 1.
 
 **Chungmuro staircase → "bidirectional (counter-flow) pedestrian flow on stairs"**
 - Fujiyama & Tyler (2009, *Environment and Planning B*): on stairs, people swerve at the start of a flight to avoid someone already coming the other way.
@@ -45,13 +46,18 @@ Ideas from my own commute, connected to existing studies. Details in `thinking-l
 - Steffen & Hotchkiss (*Journal of Air Transport Management*): airplane boarding methods tested experimentally; the inspiration for testing boarding rules with simulation.
 
 ## Data (lines 1–8, Seoul Metro)
-- Crowding in 30-minute blocks (data.seoul.go.kr)
-- Hourly boarding/alighting counts by station (data.seoul.go.kr)
-- Train operations: gap between trains and train counts per line (data.seoul.go.kr)
-- Transfer counts, distances/times, and routes (data.seoul.go.kr / data.go.kr)
+- [Crowding in 30-minute blocks](https://data.seoul.go.kr/dataList/OA-12928/S/1/datasetView.do) (data.seoul.go.kr)
+- [Hourly boarding/alighting counts by station](https://data.seoul.go.kr/dataList/OA-12252/A/1/datasetView.do) (data.seoul.go.kr)
+- [Train operations: gap between trains and train counts per line](https://data.seoul.go.kr/dataList/OA-13318/F/1/datasetView.do) (data.seoul.go.kr)
+- [Transfer counts](https://data.seoul.go.kr/dataList/OA-12033/F/1/datasetView.do) and [transfer distances/times](https://data.seoul.go.kr/dataList/OA-13290/F/1/datasetView.do) (data.seoul.go.kr)
+- Validation: [Seoul city crowding statistics](https://data.seoul.go.kr/dataList/DT201004I040014/S/2/datasetView.do)
+
+Raw files aren't in this repo; download them from the links above. Cleaned data is in `data_clean/`.
 
 ## Files
 - `thinking-log.md`: my questions, how I worked through them, and my decisions
+- `00_setup_and_cleaning.ipynb`: Step 0, loading, cleaning, and validating the data
+- `data_clean/`: cleaned data used by all later steps
 - One file per sub-question (coming)
 
 ## Tools
