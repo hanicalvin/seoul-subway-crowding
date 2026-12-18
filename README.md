@@ -1,6 +1,6 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Step 0, SQ1 and SQ2 done)
+**Status:** 🚧 In progress (Step 0, SQ1, SQ2 and SQ3 done)
 
 ## Main Question
 What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?
@@ -46,6 +46,10 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 - Homes and offices are in different places: home stations like 신림 and 서울대입구, work stations like 역삼, 강남, 을지로입구, 여의도 and 가산. **Line 7 picks up** the most people from home areas; **line 2 delivers** the most to office areas.
 - Lines 8 and 4 are just as crowded with fewer commuters, so demand isn't the whole story. Capacity is next (SQ3).
 
+**SQ3: Capacity** (`03_capacity.ipynb`)
+- Two crowded lines, **two different problems**. Line 2 carries ~56,000 people/hour at its worst morning spot (**demand**). Line 8 is just as crowded (143%) while carrying only ~18,000 (**capacity**: 6-car trains every 4.5 min, a third of line 2's train space).
+- → Different lines need different fixes: line 8 needs more train space, line 2 needs its demand spread out.
+
 ## Related research
 Ideas from my own commute, connected to existing studies. Details in `thinking-log.md` → Research notes.
 
@@ -79,6 +83,7 @@ Raw files aren't in this repo; download them from the links above. Cleaned data 
 - `data_clean/`: cleaned data used by all later steps
 - `01_where_when_worst.ipynb`: SQ1, where and when crowding is worst
 - `02_demand.ipynb`: SQ2, rush-hour peak and home vs. work stations
+- `03_capacity.ipynb`: SQ3, train space per line vs. crowding
 
 ## Tools
 Google Colab (Python), Google Sheets, Tableau. AI-assisted with Claude.
