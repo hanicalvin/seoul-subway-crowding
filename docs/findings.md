@@ -28,6 +28,26 @@
 - Line 2's hotspots (사당, 방배, 서초) are clearly **demand**: trains arrive packed with riders from 신림 and 서울대입구 (matches SQ2).
 - Limits: gate counts miss people transferring inside stations, so the model gets capacity backwards and under-predicts line 7 and 8 hotspots (line 8 gets many transfer riders at 잠실 and 천호). For capacity, SQ3's direct comparison is the evidence.
 
+# Findings (Part 2: fixes, in progress)
+
+Fixes are grouped into 4 tracks. Why some fixes were kept or dropped: [`thinking-log.md`](../thinking-log.md) → Session 3.
+
+**A. Demand timing: how many morning riders could shift?** ([`06_part2_A_demand_timing.ipynb`](../06_part2_A_demand_timing.ipynb))
+- At 8–9 AM, **~19%** of trips into line 2 neighbourhoods aren't for work or school (rest of Seoul: 27%). Line 2's peak is more locked-in than average.
+- Realistic share that could shift: **~5–19%**. Singapore's free pre-peak travel moved ~7%, inside that range: an off-peak fix is plausible but not a big lever on its own.
+
+**B. More space without buying trains** ([`07_part2_B_extra_runs.ipynb`](../07_part2_B_extra_runs.ipynb) · [`08_part2_B_space.ipynb`](../08_part2_B_space.ipynb))
+- **Extra runs work.** Line 4's worst morning spots dropped **~25 points more** than comparison lines after extra runs (Oct 2023 + Jan 2024), with no new trains bought. The drop shows up at every busy line 4 spot, mostly the northern section heading south.
+- The no-seat car (1 car of 1 train) is too small to show in station-level data; judging it needs per-car data (on hold).
+- **Platforms aren't too small overall.** Spread over the whole platform, every platform grades A at 8 AM (tightest: 신림, ~5.5 m² per waiting person). The crush comes from **bunching**: if 신림's crowd uses ~12% of the platform, it falls to grade D.
+
+**C. Inside the station: transfer doors** ([`09_part2_C_transfer_doors.ipynb`](../09_part2_C_transfer_doors.ipynb))
+- At 사당, 교대, 충무로 and 신도림, the doors facing the transfer stairs carry **~6–20×** an average door's load → ~15–48 s of getting on/off vs 3–7 s. The slowest door sets the stop, so this is where trains lose time.
+- Next: a door simulator to test spreading people out (per-car crowding info, platform guidance, stair layout).
+
+**D. 충무로 spotlight**
+- Line 4 → 3 transfer riders all aim for door 1 of car 5 or 7: the whole transfer crowd converges on a couple of doors.
+
 Sources for every number: [references.md](references.md). How the data was handled: [data-and-method.md](data-and-method.md).
 
 ← [Back to README](../README.md)

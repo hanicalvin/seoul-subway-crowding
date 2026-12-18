@@ -17,10 +17,11 @@
 
 **Bridge: diagnosis table**: multiple regression of crowding on demand, capacity and flow → which cause matters most where
 
-**Part 2: Test fixes**
-
-5. What-ifs: How much would each fix help, and roughly what would it cost? (scenario math + simulation inspired by the Steffen method)
-   - Example fix: **color lights above platform doors** showing how full each arriving car is (여유/혼잡), so waiting passengers can spread out before the train arrives. See [Related research](research.md).
+**Part 2: Test fixes** (4 tracks; how fixes were kept or dropped is in [`thinking-log.md`](../thinking-log.md) → Session 3)
+- **A. Demand timing:** off-peak discount, staggered hours. First: share of peak trips that aren't commuting (trip-purpose data).
+- **B. More space without buying trains:** extra runs (before/after test with comparison lines), no-seat cars (priority seats kept), space per person on platforms.
+- **C. Inside the station:** per-car crowding information (RTCI, e.g. **color lights above platform doors**), platform guidance, stair and exit layout; transfer-door loads, then a door simulator.
+- **D. 충무로 spotlight.**
 
 ## Spotlight case study
 **Chungmuro (충무로) line 3 ↔ line 4 transfer:** one staircase with people going up and down at once. A bottleneck I experience on my own commute, examined up close: where it ranks in the citywide data, plus a transfer-corridor simulation of fixes.
@@ -32,7 +33,13 @@
 - [Transfer counts](https://data.seoul.go.kr/dataList/OA-12033/F/1/datasetView.do) and [transfer distances/times](https://data.seoul.go.kr/dataList/OA-13290/F/1/datasetView.do) (data.seoul.go.kr)
 - Validation: [Seoul city crowding statistics](https://data.seoul.go.kr/dataList/DT201004I040014/S/2/datasetView.do)
 
-Raw files aren't in this repo; download them from the links above. Cleaned data is in [`data_clean/`](../data_clean/).
+**Part 2 data**
+- [수도권 생활이동 by trip purpose](https://data.seoul.go.kr/dataList/OA-22298/F/1/datasetView.do) (Seoul + KT; phone-based, all modes)
+- [Station coordinates](https://www.data.go.kr/data/15099316/fileData.do) and [station areas](https://www.data.go.kr/data/15060120/fileData.do) (Seoul Metro)
+- [Fast-transfer car/door info](https://www.data.go.kr/data/15151816/fileData.do) (국토교통부)
+- [행정동 boundaries](https://github.com/vuski/admdongkor) (vuski/admdongkor)
+
+Raw files aren't in this repo; download them from the links above. Cleaned data is in [`data_clean/`](../data_clean/) (Part 1) and [`data_clean_part2/`](../data_clean_part2/) (Part 2 summaries).
 
 ## Main caveats
 - On/off counts come from ticket gates: both directions combined, all days, and people changing lines inside a station aren't counted.

@@ -22,6 +22,22 @@ Ideas from my own commute, connected to existing studies. Details in [`thinking-
 - Seriani, Fernandez, Luangboriboon & Fujiyama (2019, *Journal of Advanced Transportation*): lab experiments on two-way flow at train doors; flow drops once the train passes ~4 people per m².
 - Seoul Metro "4-line queueing" campaign (2004): at 60 busy stations, waiting in four lines instead of two to reduce platform crowding and delays. A fix idea for Part 2.
 
+**Off-peak pricing (Track A)**
+- Singapore free pre-peak MRT travel (2013): ~7–8% fewer riders in the 8–9 AM peak, stable after two years.
+- Singapore North East Line free morning off-peak rides (Dec 2025): ~8% of commuters shifted out of 7:30–9 AM.
+- Seoul 조조할인 (since 2015): 20% off before 6:30 AM; ~2% of riders used it in its first 100 days.
+
+**Extra runs and no-seat cars in Seoul (Track B)**
+- Extra peak runs with spare trains: lines 2/3/5 (Apr 2023), lines 4 and 7 (Oct 2023), line 4 (Jan 2024). Seoul Metro reports line 4 crowding 186% → 166% → 145%.
+- No-seat car pilots: line 4 (Jan 2024) and line 7 (May 2024), 1 car of 1 train each, priority seats kept.
+
+**Pedestrian level of service (Track B)**
+- Highway Capacity Manual / Fruin: waiting areas graded A–F by space per person (A > 1.2 m², F ≤ 0.19 m²).
+
+**Per-car crowding data (Track C)**
+- Seoul Metro + SKT per-car crowding in the 또타 and TMAP apps (real-time on line 2), 4 levels: 여유 ≤ 80%, 보통 80–130%, 주의 130–150%, 혼잡 ≥ 150%. Seoul says the 4-colour app display reduced variation between time slots by ~30%; that's their claim about the app, not a test of platform lights.
+- SK open API "지하철 혼잡도" sells per-car crowding by station, weekday and hour (on hold: account issue).
+
 **Project foundation**
 - Steffen & Hotchkiss (*Journal of Air Transport Management*): airplane boarding methods tested experimentally; the inspiration for testing boarding rules with simulation.
 
