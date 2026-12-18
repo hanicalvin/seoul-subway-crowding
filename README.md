@@ -1,6 +1,6 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Step 0 and SQ1–SQ4 done)
+**Status:** 🚧 In progress (Part 1 done: Step 0, SQ1–SQ4 and the Bridge)
 
 ## Main Question
 What are the main causes of rush-hour crowding on Seoul's subway, and which what-if fixes would reduce it most for the least cost?
@@ -48,6 +48,7 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 - Weekdays peak at **8:00 and 18:00**; weekends have no rush (Saturday peaks gently at 16:30, Sunday stays below "all seats taken").
 - The worst spots are on **lines 2 and 7**, especially around **사당, 서초 and 방배** (line 2). Only 사당 (outer loop, 8:30) was in the Top 10 in all 8 snapshots.
 - Two kinds of hotspot: crowded because **many board there** (가산디지털단지 at 6 PM) or because the train **arrives already full** (동대문, line 4).
+- Revisit (stability over 2 years): the pattern barely changes (typical station moves ~2 points between snapshots). Lines 2 and 7 are **steady** hotspots (사당, 방배, 서초, 중곡, 어린이대공원: crowded every time). Line 4 north (한성대입구, 성신여대입구, 혜화) is **jumpy** (~126–166% between snapshots), cause unknown.
 
 **SQ2: Demand** (`02_demand.ipynb`)
 - Two hours (8–9 AM and 6–7 PM) carry **~20% of the whole day's riders**; an even spread would be ~5% per hour.
@@ -64,6 +65,12 @@ What are the main causes of rush-hour crowding on Seoul's subway, and which what
 - Using a dwell time model measured in Seoul (Kim et al. 2014), a few extra seconds at a line's slowest station costs up to **~1 train per hour** on the whole line (~1,300 places/hour on line 7). Speeding up one platform is a cheap way to add capacity.
 - Line 8 has the longest stops (small trains → more people per door), linking back to SQ3.
 - 충무로 looks ordinary at the ticket gates but has ~141,000 transfers a day (#8 of 73) through a 14-second walk. The official data assumes an empty staircase and can't see the up/down collision → needs the Part 2 simulation.
+
+**Bridge: which cause matters most?** (`05_bridge_diagnosis.ipynb`)
+- A regression of 8 AM crowding on demand, capacity and flow. Station-level causes alone explained only **6%**. Adding **upstream load** (people already on the train from earlier stations), splitting riders by **where the jobs are**, and using a log version raised it to **37%**.
+- **Demand carried in from upstream is the main cause of crowding, by far.** Removing it drops the model from 37% to 5%; removing capacity or flow barely changes it.
+- Line 2's hotspots (사당, 방배, 서초) are clearly **demand**: trains arrive packed with riders from 신림 and 서울대입구 (matches SQ2).
+- Limits: gate counts miss people transferring inside stations, so the model gets capacity backwards and under-predicts line 7 and 8 hotspots (line 8 gets many transfer riders at 잠실 and 천호). For capacity, SQ3's direct comparison is the evidence.
 
 ## Related research
 Ideas from my own commute, connected to existing studies. Details in `thinking-log.md` → Research notes.
@@ -112,6 +119,8 @@ Every number, formula and study used in this project. Notebooks also cite source
 - 100% crowding = 160 people per car (54 seats + 54 standing in the aisle + 52 by the doors): Seoul Metropolitan Government, 내 손안에 서울 (mediahub.seoul.go.kr/archives/1068157); YTN, 1 Nov 2023.
 - Kim, J., Kim, M.S., Hong, J.S., Cho, Y.H., & Kim, T. (2014). 도시철도 열차 승하차시간 분석에 관한 연구 (An Analysis of Boarding and Alighting Times for Urban Railway Vehicles). *Journal of the Korean Society for Railway*, 17(3), 210–215. Eq. (8): T = 2.943·CGI + 1.175·P^0.8165 − 1.026.
 - Transportation Research Board (2013). *Transit Capacity and Quality of Service Manual*, 3rd ed. (TCRP Report 165), ch. 3 and 8.
+- Ortúzar, J. de D. & Willumsen, L.G. *Modelling Transport*. Wiley. (Gravity-style trip distribution; the idea behind the "where the jobs are" direction split, which is my own simplified assumption.)
+- Seabold, S. & Perktold, J. (2010). statsmodels: Econometric and Statistical Modeling with Python. *Proceedings of the 9th Python in Science Conference*. (Regression tool.)
 
 **Studies**
 - Fang, J. et al. (2019). Modelling Passenger Distribution on Metro Platforms Based on Passengers' Choices for Boarding Cars. UTSG, University College London.
@@ -131,10 +140,11 @@ Every number, formula and study used in this project. Notebooks also cite source
 - `thinking-log.md`: my questions, how I worked through them, and my decisions
 - `00_setup_and_cleaning.ipynb`: Step 0, loading, cleaning, and validating the data
 - `data_clean/`: cleaned data used by all later steps
-- `01_where_when_worst.ipynb`: SQ1, where and when crowding is worst
+- `01_where_when_worst.ipynb`: SQ1, where and when crowding is worst (+ Step 6: hotspot stability)
 - `02_demand.ipynb`: SQ2, rush-hour peak and home vs. work stations
 - `03_capacity.ipynb`: SQ3, train space per line vs. crowding
 - `04_flow.ipynb`: SQ4, getting on/off, dwell time, line capacity, transfers, 충무로 ranking
+- `05_bridge_diagnosis.ipynb`: Bridge, regression ranking demand vs. capacity vs. flow, plus the diagnosis table
 
 ## Tools
 Google Colab (Python), Google Sheets, Tableau. AI-assisted with Claude.
