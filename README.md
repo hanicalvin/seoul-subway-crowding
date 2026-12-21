@@ -1,6 +1,8 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Part 1 done · Part 2: all four tracks + costs done; final summary next)
+**Status:** Part 1 and Part 2 done (problem → fixes → rough costs). Next: per-car data and a 충무로 field count.
+
+**In short:** subways in Korea are hell, and everyone seems to just go along with it. The crowding sits in 2 weekday hours on a few corridors, and it's three different problems: **demand** on line 2, **capacity** on line 8, and **flow** at transfer stations. The cheapest fix with a measured effect is extra runs with spare trains (line 4: about −25 points); new trains are the most expensive (₩75–150억 each). → [Full summary](docs/summary.md)
 
 **Why I started:** my commute goes through the 충무로 line 3 ↔ line 4 transfer, and it frustrated me every single time. This project began there.
 
