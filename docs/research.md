@@ -28,7 +28,7 @@ Ideas from my own commute, connected to existing studies. Details in [`thinking-
 - Seoul 조조할인 (since 2015): 20% off before 6:30 AM; ~2% of riders used it in its first 100 days.
 
 **Extra runs and no-seat cars in Seoul (Track B)**
-- Extra peak runs with spare trains: lines 2/3/5 (Apr 2023), lines 4 and 7 (Oct 2023), line 4 (Jan 2024). Seoul Metro reports line 4 crowding 186% → 166% → 145%.
+- Extra peak runs with spare trains: lines 2/3/5 (Apr 2023), lines 4 and 7 (Oct 2023), line 4 (Jan 2024), lines 4 and 7 (May 2024), line 2 (Mar 2025). Seoul Metro reports line 4 crowding 186% → 166% → 145%.
 - No-seat car pilots: line 4 (Jan 2024) and line 7 (May 2024), 1 car of 1 train each, priority seats kept.
 
 **Pedestrian level of service (Track B)**
