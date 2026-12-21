@@ -21,6 +21,6 @@ Subways in Korea are hell. What's weird is that it's been decades, and everyone 
 
 **Limits:** most numbers are station averages or models, not per-car measurements. The 충무로 model rests on two guesses (stair width and how many people use it).
 
-**Next:** get per-car data (the SKT API, on hold), count people on the 충무로 stairs myself, and test one fix as a small real pilot.
+**Next:** per-car data (SKT API, on hold) and real stair measurements from Seoul Metro (e.g. through a 정보공개청구 request), plus testing one fix as a small pilot.
 
 Details: [findings](findings.md) · [data and method](data-and-method.md) · [thinking log](../thinking-log.md)
