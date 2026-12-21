@@ -1,6 +1,6 @@
 # Seoul Subway Crowding: Finding the Real Problem
 
-**Status:** 🚧 In progress (Part 1 done · Part 2 in progress: tracks A and B done, C started)
+**Status:** 🚧 In progress (Part 1 done · Part 2: all four tracks + costs done; final summary next)
 
 **Why I started:** my commute goes through the 충무로 line 3 ↔ line 4 transfer, and it frustrated me every single time. This project began there.
 
@@ -33,8 +33,9 @@
 |---|---|---|
 | A: Demand timing | ~19% of line 2 morning-peak trips aren't for work or school; an off-peak discount could realistically shift ~5–19%. | [findings](docs/findings.md) · [notebook](06_part2_A_demand_timing.ipynb) |
 | B: More space without buying trains | Extra runs cut line 4's worst spots by ~25 points more than comparison lines. Platforms aren't too small overall; people bunch. | [findings](docs/findings.md) · [extra runs](07_part2_B_extra_runs.ipynb) · [space](08_part2_B_space.ipynb) |
-| C: Inside the station | Doors facing transfer stairs carry ~6–20× the load (~15–48 s vs 3–7 s). Next: a door simulator. | [findings](docs/findings.md) · [notebook](09_part2_C_transfer_doors.ipynb) |
-| D: 충무로 | Line 4 → 3 transfer riders all aim for one door of car 5 or 7. | [findings](docs/findings.md) |
+| C: Inside the station | Doors facing transfer stairs carry ~6–20× the load. If 20% board 1–2 cars away, each stop is 3–6 s shorter. | [findings](docs/findings.md) · [doors](09_part2_C_transfer_doors.ipynb) · [simulator](10_part2_C_door_simulator.ipynb) |
+| D: 충무로 | When line 3 and 4 trains arrive together, the stair wait doubles; coordinated arrivals cut it from ~24 s to ~10 s. | [findings](docs/findings.md) · [notebook](11_part2_D_chungmuro_stairs.ipynb) |
+| Costs | Extra runs with spare trains: cheapest with a measured effect. New trains: ~₩75–150억 each. | [notebook](12_part2_costs.ipynb) |
 
 ## Where to find things
 - [Findings](docs/findings.md): full results for every step (Part 1 and Part 2)
@@ -53,6 +54,9 @@
   - [`07_part2_B_extra_runs.ipynb`](07_part2_B_extra_runs.ipynb): Track B, did extra runs lower crowding? (difference-in-differences)
   - [`08_part2_B_space.ipynb`](08_part2_B_space.ipynb): Track B, platform space per waiting person
   - [`09_part2_C_transfer_doors.ipynb`](09_part2_C_transfer_doors.ipynb): Track C, load and seconds at the doors facing transfer stairs
+  - [`10_part2_C_door_simulator.ipynb`](10_part2_C_door_simulator.ipynb): Track C, what if some of the transfer crowd boards 1–2 cars away
+  - [`11_part2_D_chungmuro_stairs.ipynb`](11_part2_D_chungmuro_stairs.ipynb): Track D, 충무로 staircase queue model
+  - [`12_part2_costs.ipynb`](12_part2_costs.ipynb): rough ₩ cost of each fix
 - [`data_clean/`](data_clean/): cleaned data used by all later steps
 - [`data_clean_part2/`](data_clean_part2/): small Part 2 summary files (trip purpose, station areas, fast-transfer doors)
 

@@ -201,11 +201,11 @@
 
 ### Track B: did extra runs work? (`07_part2_B_extra_runs.ipynb`)
 - Method: difference-in-differences. Did a line's worst spots drop *more than* lines with no change (1, 3, 5, 6)?
-- Line 4 (extra runs Oct 2023 + Jan 2024): **~25 points** more drop than the comparison lines. Every busy line 4 spot fell, mostly the northern section heading south (~−30 each), matching Seoul Metro's own 186 → 166 → 145%.
+- Line 4 (extra runs in Jan + May 2024 inside our window; +4 more in Oct 2023 before it): **~25 points** more drop than the comparison lines. Every busy line 4 spot fell, mostly the northern section heading south (~−30 each), matching Seoul Metro's own 186 → 166 → 145%.
 - The no-seat car can't explain it: it was 1 car of 1 train, at first one run per morning. Station averages can't see it; that needs per-car data.
-- Line 7: no change in our window (its extra runs were Oct 2023, before our data). Line 2: no confirmed change, used as a check → ~0, as it should be.
+- Line 7: no measurable drop after +2 runs in May 2024 (≈ +4 net); two runs may be too small for this data to see. Line 2: ≈ 0 after +1 run in March 2025, as expected for one run.
 - Also seen: line 4 partly rebounds; line 8 keeps rising after the 별내선 extension (10 Aug 2024); line 3 drops ~10 points in mid-2025 (unknown).
-- Correction: I first noted line 2 extra runs in March 2025 and line 7 in May 2024. Checked: line 2's were April 2023 and line 7's October 2023; May 2024 was line 7's no-seat car.
+- Correction (made twice): on 18 Dec I wrongly "corrected" my notes to say line 2 and line 7 had no extra runs in our window. Seoul's full timeline (Mar 2025 update) shows line 4 and 7 +2 runs each in May 2024 and line 2 +1 run in March 2025. Notebook 07 now uses the full timeline. Lesson: check the complete official list, not one article.
 
 ### Track B: is there enough platform space? (`08_part2_B_space.ipynb`)
 - My idea: density = people ÷ floor area. Data: Seoul Metro station areas (concourse and platform m²). Stairs and passages aren't in public data.
@@ -217,6 +217,21 @@
 - Estimate: at 사당, 교대, 충무로 and 신도림, the doors facing the transfer stairs carry ~6–20× an average door's load → ~15–48 s of getting on/off vs 3–7 s (Kim 2014 model). The slowest door sets the stop, so this is where trains lose time.
 - 충무로: line 4 → 3 transfer riders all aim for door 1 of car 5 or 7.
 - Next: a simple door simulator ("if X% move two cars over, how many seconds saved?").
+
+### Track C: door simulator (`10_part2_C_door_simulator.ipynb`)
+- 40 doors; the transfer crowd gets off around the stair door (±3 doors), then X% moves 1–2 cars over. The slowest door (Kim 2014) sets the stop.
+- 5% moved (≈ Stockholm effect) → ~1 s saved per stop; 20% → 3–6 s; 50% → 8–14 s. If that station limits the line, 20% ≈ +0.5–0.9 trains/hour (~800–1,500 places/hour).
+- Conservative: only riders getting off are modelled.
+
+### Track D: 충무로 staircase (`11_part2_D_chungmuro_stairs.ipynb`)
+- Second-by-second queue model for one stair at 8 AM. Line 4 every 150 s, line 3 every 180 s, so arrivals keep lining up: 8 of 24 line 4 trains per hour have a line 3 train within 20 s, and then the wait doubles (36 s vs 17 s).
+- Base case avg wait: now 24 s; fixed half/half lanes 31 s (worse); flexible lanes 18 s; coordinated arrivals 10 s.
+- Unknowns: stair width and the share of transfers using it. Next step: measure them myself on my commute.
+
+### Costs (`12_part2_costs.ipynb`)
+- New cars ₩11.87–14.63억 each (Seoul's 2025 table): ~₩75–77억 per line 8 train, ~₩119–146억 per line 4 train.
+- Bigger off-peak discount (₩310/ride): line 2 ≈ ₩12–33억/yr for a 2–7% shift, mostly paid to people already riding early.
+- Extra runs, guidance and lanes: no public ₩ figures. Ladder: extra runs (cheap, measured) → guidance/lanes (cheap, unproven) → discount (tens of 억/yr) → new trains.
 
 ### Per-car crowding data: on hold
 - Searched for per-car crowding (needed to test RTCI and the no-seat car). Found: the 또타 and TMAP apps show it (real-time on line 2), and SKT's open API sells it (per car, 10-minute slots, ₩33 per call). Couldn't sign in to SKT → on hold. Backups: a formal information request (정보공개청구) to Seoul Metro, or collecting 또타 screenshots by hand.
@@ -270,7 +285,7 @@ Format: My question → What I searched → What I found → How I could apply i
 - **How I applied it:** Track A compares these shifts with the share of line 2 peak riders who aren't commuting (~19%).
 
 ### 5. Extra runs and no-seat cars in Seoul (for Track B)
-- **Found:** extra peak runs with spare trains: lines 2/3/5 +4 each (Apr 2023), line 4 +4 and line 7 +2 (Oct 2023), line 4 +2 (Jan 2024). No-seat car pilots: line 4 from 10 Jan 2024, line 7 from 16 May 2024, 1 car of 1 train each, priority seats kept.
+- **Found:** extra peak runs with spare trains: lines 2/3/5 +4 each (Apr 2023), line 4 +4 and line 7 +2 (Oct 2023), line 4 +2 (Jan 2024), lines 4 and 7 +2 each (May 2024), line 2 +1 (Mar 2025). No-seat car pilots: line 4 from 10 Jan 2024, line 7 from 16 May 2024, 1 car of 1 train each, priority seats kept.
 - **How I applied it:** a before/after test inside our data (line 4), with lines 1/3/5/6 as the comparison.
 
 ### 6. Pedestrian level of service (for Track B)
