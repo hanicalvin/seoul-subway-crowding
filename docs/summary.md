@@ -1,6 +1,6 @@
 # In short
 
-Subways in Korea are hell. What's weird is that it's been decades, and everyone just seems to go along with it. So I asked: **what causes rush-hour crowding on Seoul's lines 1–8, and which fixes would cut it most for the least cost?**
+Rush hour on Seoul's subway is brutal. What's weird is that it's been decades, and everyone just seems to go along with it. So I asked: **what causes rush-hour crowding on Seoul's lines 1–8, and which fixes would cut it most for the least cost?**
 
 **Where and when:** crowding is packed into **2 weekday hours** (8–9 AM, 6–7 PM) on a few corridors. The worst spot is **line 2, 사당→방배, ~150%**, which matches Seoul's own 2025 survey.
 
